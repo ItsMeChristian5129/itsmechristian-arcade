@@ -1,8 +1,9 @@
 name: Publish the arcade
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: [".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,10 @@ jobs:
           curl --fail --show-error --silent --location --retry 2 https://github.com/cwiston/itsmechristian-arcade/releases/download/arcade-v1/ItsMeChristian-Arcade.zip --output "$RUNNER_TEMP/arcade.zip"
           echo "8d0b96a0a0d00748e166e6ee330ca012e65f406e72cd4d2a5460492e63c98865  $RUNNER_TEMP/arcade.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/arcade.zip" -d site
+          curl --fail --show-error --silent --location --retry 2 https://github.com/cwiston/itsmechristian-arcade/releases/download/arcade-v2/ItsMeChristian-Arcade-Update.zip --output "$RUNNER_TEMP/arcade-update.zip"
+          echo "6e7758d15aa273a751cd4873175fd6ae6210850ca5d212d2c1623b6e64c21f0d  $RUNNER_TEMP/arcade-update.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/arcade-update.zip" -d site
+          test "$(find site/games -path '*/assets/project.json' | wc -l)" -eq 6
           test -f site/index.html
           test "$(find site/games -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 13
       - uses: actions/upload-pages-artifact@v4
