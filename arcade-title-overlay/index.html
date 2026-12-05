@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian5129</title><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian5129</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script></head>
 <body>
+<div id="player-backdrop" hidden aria-hidden="true"><img id="player-cover" alt="" decoding="async"></div>
 <main class="profile">
   <h1 id="profile-title">ItsMeChristian5129</h1>
   <section id="library" aria-label="Games"><div id="grid" class="games"></div></section>
   <section id="player" hidden aria-labelledby="game-title">
-    <div class="toolbar"><button type="button" id="back">← All games</button><button type="button" id="fullscreen" hidden>Fullscreen</button></div>
+    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab <span aria-hidden="true">↗</span></a><button type="button" id="fullscreen" hidden>Fullscreen</button></div></div>
     <h2 id="game-title" tabindex="-1"></h2>
     <div id="stage"></div>
   </section>

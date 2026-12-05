@@ -1,6 +1,6 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const grid=el('grid'),stage=el('stage'),catalog=window.ARCADE_GAMES||[];
+const grid=el('grid'),stage=el('stage'),backdrop=el('player-backdrop'),coverArt=el('player-cover'),standalone=el('standalone'),catalog=window.ARCADE_GAMES||[];
 const titleStyles={
   'super-falling-cubes-2-demo':{art:true,tag:'Demo'},
   'ultra-blobs-1v1':{art:true},
@@ -49,7 +49,10 @@ function show(game){
   if(active?.slug===game?.slug)return;
   const leaving=Boolean(active);active=game||null;stage.replaceChildren();
   el('library').hidden=Boolean(active);el('player').hidden=!active;
-  if(!active){if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
+  backdrop.hidden=!active?.cover;
+  if(!active){coverArt.removeAttribute('src');standalone.removeAttribute('href');if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
+  if(active.cover)coverArt.src=active.cover;else coverArt.removeAttribute('src');
+  standalone.href=active.build;
   el('game-title').setAttribute('aria-label',active.title);
   el('game-title').replaceChildren(titleFor(active));
   const frame=document.createElement('iframe');
