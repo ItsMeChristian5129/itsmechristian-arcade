@@ -43,6 +43,8 @@ jobs:
           ultra-blobs-1v1 19131522 e0008b580192405f144f2cb595100969
           weapon-ball-battles-the-remake 17947249 3fdf812eb0b8b2568d2f733e61e724b8
           FONTS
+          # Include a release marker so the public site can be verified after caching.
+          printf '%s\n' "$GITHUB_SHA" > site/build-revision.txt
           test "$(find site/games -path '*/assets/project.json' | wc -l)" -eq 6
           test -f site/index.html
           test "$(find site/games -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 13
