@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script><link rel="stylesheet" href="secrets.css"><script defer src="secrets.js"></script></head>
 <body>
 <div id="player-backdrop" hidden aria-hidden="true"><img id="player-cover" alt="" decoding="async"></div>
 <main class="profile">
@@ -7,12 +7,22 @@
   <section id="library" aria-label="Games">
     <div id="grid" class="games"></div>
     <div class="arcade-footer">
-      <button type="button" id="pixel-invader" aria-label="Pixel invader" aria-pressed="false">
-        <svg aria-hidden="true" width="20" height="16" viewBox="0 0 11 8" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1H2zM1 3h2v1H1zm3 0h3v1H4zm4 0h2v1H8zM0 4h11v1H0zm0 1h1v2H0zm2 0h7v1H2zm8 0h1v2h-1zM3 7h2v1H3zm3 0h2v1H6z"/>
+      <button type="button" id="secret-hatch" aria-label="Tiny arcade cabinet" aria-expanded="false" aria-controls="secret-room">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path d="M5 2h10v3l2 4v9H3V9l2-4zM6 5h8v5H6zm0 9h3m-1.5-1.5v3M13 14h1" stroke="currentColor" stroke-width="1.5" fill="none"/>
         </svg>
       </button>
     </div>
+    <section id="secret-room" hidden aria-labelledby="secret-title">
+      <div class="secret-room-head">
+        <div><p class="secret-kicker">SERVICE HATCH OPEN</p><h2 id="secret-title" tabindex="-1">The Bonus Room</h2></div>
+        <button type="button" id="secret-close">Close</button>
+      </div>
+      <p id="secret-count"></p>
+      <div id="secret-menu" role="group" aria-label="Bonus Room keepsakes"></div>
+      <div id="secret-scene" hidden></div>
+    </section>
+    <div id="cube-rain" aria-hidden="true"></div>
     <div id="arcade-secret" role="status" aria-live="polite"></div>
   </section>
   <section id="player" hidden aria-labelledby="game-title">

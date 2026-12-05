@@ -99,42 +99,8 @@ fullscreen.onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',syncFullscreen);
 
-// The secrets stay in the lobby and never intercept the games' controls.
-const library=el('library'),secret=el('arcade-secret'),invader=el('pixel-invader');
-let messageTimer=0;
-function reveal(text){
-  clearTimeout(messageTimer);
-  secret.textContent=text;
-  messageTimer=setTimeout(()=>{secret.textContent='';},4000);
-}
-let nameTaps=0,lastTap=0;
-el('arcade-name').onclick=()=>{
-  if(active)return;
-  const now=performance.now();
-  nameTaps=now-lastTap<1800?nameTaps+1:1;
-  lastTap=now;
-  if(nameTaps<5)return;
-  nameTaps=0;
-  const on=library.classList.toggle('party-mode');
-  reveal(on?'♪ Party mode unlocked':'Party mode off');
-};
-invader.onclick=()=>{
-  const on=library.classList.toggle('invader-found');
-  invader.setAttribute('aria-pressed',String(on));
-  reveal(on?'👾 Secret visitor found!':'The visitor went home.');
-};
-const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-let sequence=0;
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&player.classList.contains('is-expanded')){setExpanded(false);fullscreen.focus();return;}
-  if(active||event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))return;
-  const key=event.key.length===1?event.key.toLowerCase():event.key;
-  sequence=(key===code[sequence]?sequence+1:key===code[0]?1:0);
-  if(sequence===code.length){
-    sequence=0;
-    const on=library.classList.toggle('crt-mode');
-    reveal(on?'CRT mode unlocked':'CRT mode off');
-  }
+  if(event.key==='Escape'&&player.classList.contains('is-expanded')){setExpanded(false);fullscreen.focus();}
 });
 window.addEventListener('popstate',fromLocation);
 window.addEventListener('hashchange',fromLocation);
