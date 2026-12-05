@@ -2,34 +2,33 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script><script defer src="settings.js"></script><link rel="stylesheet" href="secrets.css"><script defer src="secrets.js"></script></head>
 <body>
 <main class="profile">
-  <header class="arcade-heading">
-    <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
-    <button type="button" id="open-settings" aria-label="Arcade settings" aria-haspopup="dialog" title="Arcade settings">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3"/></svg>
-    </button>
-  </header>
+  <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
   <section id="library" aria-label="Games">
     <div id="grid" class="games"></div>
+    <footer class="lobby-footer">
+      <button type="button" id="open-settings" aria-expanded="false" aria-controls="settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3"/></svg>
+        Settings
+      </button>
+      <section id="settings" aria-labelledby="settings-title" hidden>
+        <div class="settings-head"><h2 id="settings-title" tabindex="-1">Arcade settings</h2><button type="button" id="close-settings" class="settings-action">Done</button></div>
+        <div class="settings-list">
+          <label><span>Cover glow</span><input role="switch" type="checkbox" name="glow" checked></label>
+          <label><span>Game background blur</span><input role="switch" type="checkbox" name="backdrop" checked></label>
+          <label><span>Arcade animations</span><input role="switch" type="checkbox" name="motion" checked></label>
+          <label><span>Touchscreen tips</span><input role="switch" type="checkbox" name="tips" checked></label>
+        </div>
+        <div class="settings-foot"><p id="device-check"></p><button type="button" id="reset-settings" class="settings-action">Reset defaults</button></div>
+      </section>
+    </footer>
   </section>
   <section id="player" hidden aria-labelledby="game-title">
-    <div id="player-backdrop" hidden aria-hidden="true"><img id="player-cover" alt="" decoding="async"></div>
     <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
     <h2 id="game-title" tabindex="-1"></h2>
     <div id="stage"></div>
     <p id="touch-tip" hidden role="status"></p>
   </section>
 </main>
-<dialog id="settings" aria-labelledby="settings-title">
-  <div class="settings-head"><h2 id="settings-title">Arcade settings</h2><form method="dialog"><button class="settings-action" autofocus>Done</button></form></div>
-  <p id="device-check" class="settings-device"></p>
-  <div class="settings-list">
-    <label><span>Cover glow<small>Let game covers light up the lobby.</small></span><input type="checkbox" name="glow" checked></label>
-    <label><span>Blurred game backdrops<small>Show the cover around the game, even in fullscreen.</small></span><input type="checkbox" name="backdrop" checked></label>
-    <label><span>Arcade animations<small>Respect your device’s reduced-motion preference.</small></span><input type="checkbox" name="motion" checked></label>
-    <label><span>Touchscreen tips<small>Show hints when playing with touch.</small></span><input type="checkbox" name="tips" checked></label>
-  </div>
-  <button type="button" id="reset-settings" class="settings-action">Reset to defaults</button>
-</dialog>
 <div id="secret-effect" aria-hidden="true"></div>
 <div id="secret-announcement" role="status"></div>
 </body></html>

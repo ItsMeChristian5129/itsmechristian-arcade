@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const get=id=>document.getElementById(id);
-  const root=document.documentElement, dialog=get('settings'), player=get('player'), tip=get('touch-tip');
+  const root=document.documentElement, panel=get('settings'), toggle=get('open-settings'), player=get('player'), tip=get('touch-tip');
   const defaults={glow:true,backdrop:true,motion:true,tips:true};
   const key='imc-arcade-settings-v1';
   let saved={...defaults};
@@ -9,7 +9,7 @@
     const value=JSON.parse(localStorage.getItem(key)||'null');
     for(const name of Object.keys(defaults))if(typeof value?.[name]==='boolean')saved[name]=value[name];
   }catch{}
-  const inputs=[...dialog.querySelectorAll('input[type=checkbox]')];
+  const inputs=[...panel.querySelectorAll('input[type=checkbox]')];
   const coarse=matchMedia('(pointer: coarse)'), noHover=matchMedia('(hover: none)');
   const portrait=matchMedia('(orientation: portrait)');
   let sawTouch=false;
@@ -18,7 +18,7 @@
   function updateMobile(){
     const touch=sawTouch||coarse.matches||(navigator.maxTouchPoints>0&&noHover.matches);
     root.dataset.touchInput=String(touch);
-    get('device-check').textContent=touch?'Touch input detected. Touch tips are '+(saved.tips?'on.':'off.'):'Mouse or keyboard mode. Touch tips appear when touch input is detected.';
+    get('device-check').textContent=touch?'Touchscreen detected':'Mouse or keyboard mode';
     const game=player.dataset.game;
     tip.hidden=!touch||!saved.tips||!game||player.hidden;
     if(tip.hidden)return;
@@ -33,15 +33,23 @@
     if(persist)try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
     updateMobile();
   }
-  dialog.addEventListener('change',event=>{
+  panel.addEventListener('change',event=>{
     const input=event.target;
     if(!inputs.includes(input))return;
     saved[input.name]=input.checked;apply(true);
   });
-  get('open-settings').addEventListener('click',()=>{
-    if(dialog.open)return;
-    updateMobile();dialog.showModal();
-  });
+  function showSettings(open){
+    panel.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open){
+      updateMobile();
+      get('settings-title').focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest'});
+    }else toggle.focus();
+  }
+  toggle.addEventListener('click',()=>showSettings(panel.hidden));
+  get('close-settings').addEventListener('click',()=>showSettings(false));
+  panel.addEventListener('keydown',event=>{if(event.key==='Escape')showSettings(false);});
   get('reset-settings').addEventListener('click',()=>{saved={...defaults};apply(true);});
   for(const m of [coarse,noHover,portrait])m.addEventListener?.('change',updateMobile);
   document.addEventListener('pointerdown',event=>{

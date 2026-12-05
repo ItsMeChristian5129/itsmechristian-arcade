@@ -1,6 +1,6 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const grid=el('grid'),stage=el('stage'),backdrop=el('player-backdrop'),coverArt=el('player-cover'),standalone=el('standalone'),catalog=window.ARCADE_GAMES||[];
+const grid=el('grid'),stage=el('stage'),standalone=el('standalone'),catalog=window.ARCADE_GAMES||[];
 const player=el('player'),fullscreen=el('fullscreen');
 // These seven original exports use a 480×360 stage. The other six use 640×360.
 const classicStage=new Set(['bear-hunter','bear-hunter-rehunted','haddie-forever','i-wanna-be-the-balls','run-from-the-guy-2','ultra-blobs-1v1','weapon-ball-battles-the-remake']);
@@ -59,9 +59,11 @@ function show(game){
   if(leaving){setExpanded(false);if(document.fullscreenElement===player)document.exitFullscreen().catch(()=>{});}
   stage.replaceChildren();
   el('library').hidden=Boolean(active);el('player').hidden=!active;
-  backdrop.hidden=!active?.cover;
-  if(!active){coverArt.removeAttribute('src');standalone.removeAttribute('href');if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
-  if(active.cover)coverArt.src=active.cover;else coverArt.removeAttribute('src');
+  const hasCover=Boolean(active?.cover&&/^[a-z0-9-]+$/.test(active.slug));
+  document.body.classList.toggle('has-game-cover',hasCover);
+  if(hasCover)document.body.style.setProperty('--game-wallpaper','url("backdrops/'+active.slug+'.webp")');
+  else document.body.style.removeProperty('--game-wallpaper');
+  if(!active){standalone.removeAttribute('href');if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
   stage.style.setProperty('--game-aspect',String(classicStage.has(active.slug)?4/3:16/9));
   standalone.href=active.build;
   el('game-title').setAttribute('aria-label',active.title);
