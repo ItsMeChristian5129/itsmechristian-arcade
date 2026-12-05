@@ -2,7 +2,7 @@
   'use strict';
   const get=id=>document.getElementById(id);
   const root=document.documentElement, panel=get('settings'), toggle=get('open-settings'), player=get('player'), tip=get('touch-tip');
-  const defaults={glow:true,backdrop:true,motion:true,tips:true,fill:true};
+  const defaults={glow:true,backdrop:true,motion:true,tips:true};
   const key='imc-arcade-settings-v1';
   let saved={...defaults};
   try{
@@ -33,7 +33,6 @@
     }
     if(persist)try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
     updateMobile();
-    window.dispatchEvent(new Event('arcade-settings-change'));
   }
   panel.addEventListener('change',event=>{
     const input=event.target;
@@ -60,16 +59,4 @@
   new MutationObserver(updateMobile).observe(player,{attributeFilter:['hidden','data-game','data-mobile-mode']});
   apply();
 
-  // Older engines that lack container-height units still fit the original stage.
-  if(!CSS.supports('width','1cqh')&&'ResizeObserver' in window){
-    const stage=get('stage');
-    new ResizeObserver(([entry])=>{
-      const {width,height}=entry.contentRect;
-      if(!width||!height)return;
-      const ratio=Number(stage.style.getPropertyValue('--game-aspect'))||16/9;
-      const fitWidth=Math.min(width,height*ratio);
-      stage.style.setProperty('--fit-width',fitWidth+'px');
-      stage.style.setProperty('--fit-height',fitWidth/ratio+'px');
-    }).observe(stage);
-  }
 })();

@@ -41,6 +41,9 @@ function titleFor(game){
 }
 let active=null,previousFocus=null,scrollYBefore=0;
 const requestedInput=new Map();
+const frameResize='ResizeObserver' in window?new ResizeObserver(entries=>{
+  for(const {target:frame} of entries)try{frame.contentWindow?.scaffolding?.relayout?.();}catch{}
+}):null;
 function isMobile(){
   return requestedInput.get(active?.slug)??Boolean(navigator.maxTouchPoints||matchMedia('(pointer: coarse)').matches||/Mobile|Android|iPhone|iPad/i.test(navigator.userAgent));
 }
@@ -56,13 +59,24 @@ function buildURL(game){
   if(chosen!==undefined)url.searchParams.set('arcade-input',chosen?'mobile':'desktop');
   return url.href;
 }
+function useViewportFullscreen(){
+  // Apple's native fullscreen can show gesture/keyboard warnings during touch
+  // play. Use the viewport rather than asking the browser to enter that mode.
+  return /Mobile|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.maxTouchPoints>0&&(matchMedia('(pointer: coarse)').matches||navigator.platform==='MacIntel'));
+}
 function mountGame(){
   syncInput();
   const frame=document.createElement('iframe');
-  frame.title=active.title;frame.src=buildURL(active);frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;
+  frame.title=active.title;frame.src=buildURL(active);
+  const viewportOnly=useViewportFullscreen();
+  frame.allow=viewportOnly?"autoplay; fullscreen 'none'; gamepad":"autoplay; fullscreen; gamepad";
+  frame.allowFullscreen=!viewportOnly;
   standalone.href=frame.src;
-  frame.addEventListener('load',syncStageSize);
+  frame.addEventListener('load',()=>observeGameStage(frame));
+  frameResize?.disconnect();
   stage.replaceChildren(frame);
+  frameResize?.observe(frame);
 }
 mobileMode.onclick=()=>{
   inputConfirm.hidden=!inputConfirm.hidden;
@@ -100,14 +114,15 @@ function show(game){
   player.dataset.game=active?.slug||'';
   closeInput();
   if(leaving){setExpanded(false);if(document.fullscreenElement===player)document.exitFullscreen().catch(()=>{});}
+  frameResize?.disconnect();
   stage.replaceChildren();
-  el('library').hidden=Boolean(active);el('player').hidden=!active;
+  el('library').hidden=Boolean(active);el('open-settings').hidden=Boolean(active);el('player').hidden=!active;
   const hasCover=Boolean(active?.cover&&/^[a-z0-9-]+$/.test(active.slug));
   document.body.classList.toggle('has-game-cover',hasCover);
   if(hasCover)document.body.style.setProperty('--game-wallpaper','url("backdrops/'+active.slug+'.webp")');
   else document.body.style.removeProperty('--game-wallpaper');
   if(!active){standalone.removeAttribute('href');if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
-  stage.style.setProperty('--game-aspect',String(classicStage.has(active.slug)?4/3:16/9));
+  setStageAspect(classicStage.has(active.slug)?4:16,classicStage.has(active.slug)?3:9);
   el('game-title').setAttribute('aria-label',active.title);
   el('game-title').replaceChildren(titleFor(active));
   mountGame();
@@ -117,20 +132,42 @@ function fromLocation(){show(catalog.find(g=>location.hash==='#play-'+g.slug));}
 el('back').onclick=()=>{if(history.state?.arcadeGame)history.back();else{history.replaceState(null,'',location.pathname+location.search);show(null);}};
 // Prefer the native API, but fill the viewport when the browser or an embedding app blocks it.
 function isExpanded(){return document.fullscreenElement===player||player.classList.contains('is-expanded');}
-function syncStageSize(){
-  const frame=stage.querySelector('iframe');
-  const mode=isExpanded()&&document.documentElement.dataset.fill!=='off'?'stretch':'preserve-ratio';
+function fitFullscreen(){
+  if(!isExpanded())return;
+  const ratio=Number(stage.style.getPropertyValue('--game-aspect'))||16/9;
+  const width=Math.min(stage.clientWidth,stage.clientHeight*ratio);
+  if(width<=0)return;
+  stage.style.setProperty('--fit-width',width+'px');
+  stage.style.setProperty('--fit-height',width/ratio+'px');
+}
+function setStageAspect(width,height){
+  const ratio=Number(width)/Number(height);
+  if(!(ratio>0&&Number.isFinite(ratio)))return;
+  stage.style.setProperty('--game-aspect',String(ratio));
+  fitFullscreen();
+}
+function observeGameStage(frame){
   try{
-    const game=frame?.contentWindow?.scaffolding;
-    if(game&&game.resizeMode!==mode){game.resizeMode=mode;game.relayout();}
+    const game=frame.contentWindow?.scaffolding;
+    if(!game||!frame.isConnected)return;
+    const followStage=(w,h)=>{
+      if(frame.isConnected&&frame.contentWindow?.scaffolding===game)setStageAspect(w,h);
+    };
+    followStage(game.width,game.height);
+    game.vm?.on('STAGE_SIZE_CHANGED',followStage);
   }catch{}
 }
-window.addEventListener('arcade-settings-change',syncStageSize);
+if('ResizeObserver' in window)new ResizeObserver(fitFullscreen).observe(stage);
+window.addEventListener('resize',fitFullscreen);
 function syncFullscreen(){
   const expanded=isExpanded();
-  fullscreen.textContent=expanded?'Exit fullscreen':'Fullscreen';
+  const label=expanded?'Exit fullscreen':'Fullscreen';
+  el('fullscreen-label').textContent=label;
+  fullscreen.setAttribute('aria-label',label);
+  fullscreen.setAttribute('title',label);
   fullscreen.setAttribute('aria-pressed',String(expanded));
-  syncStageSize();
+  fitFullscreen();
+  if(expanded)requestAnimationFrame(fitFullscreen);
 }
 function setExpanded(expanded){
   player.classList.toggle('is-expanded',expanded);
@@ -142,6 +179,8 @@ fullscreen.onclick=async()=>{
   if(!active||fullscreenPending)return;
   if(player.classList.contains('is-expanded')){setExpanded(false);return;}
   if(document.fullscreenElement===player){try{await document.exitFullscreen();}catch{}return;}
+  closeInput();
+  if(useViewportFullscreen()){setExpanded(true);return;}
   const slug=active.slug;
   fullscreenPending=true;
   try{

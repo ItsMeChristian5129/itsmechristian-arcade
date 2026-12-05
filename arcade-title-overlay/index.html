@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script><script defer src="settings.js"></script><link rel="stylesheet" href="secrets.css"><script defer src="secrets.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script><script defer src="settings.js"></script><link rel="stylesheet" href="secrets.css"><script defer src="secrets.js"></script></head>
 <body>
 <main class="profile">
-  <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
+  <header class="arcade-top">
+    <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
+    <button type="button" id="open-settings" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3"/></svg>
+      <span class="settings-label">Settings</span>
+    </button>
+  </header>
   <section id="library" aria-label="Games">
     <div class="lobby-tools">
-      <button type="button" id="open-settings" aria-expanded="false" aria-controls="settings">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3"/></svg>
-        Settings
-      </button>
       <section id="settings" aria-labelledby="settings-title" hidden>
         <div class="settings-head"><h2 id="settings-title" tabindex="-1">Arcade settings</h2><button type="button" id="close-settings" class="settings-action">Done</button></div>
         <div class="settings-list">
           <label><span>Cover glow</span><input role="switch" type="checkbox" name="glow" checked></label>
           <label><span>Game background blur</span><input role="switch" type="checkbox" name="backdrop" checked></label>
-          <label><span>Fill display in fullscreen</span><input role="switch" type="checkbox" name="fill" checked></label>
           <label><span>Arcade animations</span><input role="switch" type="checkbox" name="motion" checked></label>
           <label><span>Touchscreen tips</span><input role="switch" type="checkbox" name="tips" checked></label>
         </div>
@@ -24,7 +25,7 @@
     <div id="grid" class="games"></div>
   </section>
   <section id="player" hidden aria-labelledby="game-title">
-    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="mobile-mode" aria-pressed="false" aria-controls="input-confirm">Mobile mode</button><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
+    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="mobile-mode" aria-pressed="false" aria-controls="input-confirm">Mobile mode</button><button type="button" id="fullscreen" aria-pressed="false" aria-label="Fullscreen"><span id="fullscreen-label">Fullscreen</span><svg class="fullscreen-exit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
     <div id="input-confirm" hidden role="group" aria-label="Confirm input mode">
       <p id="input-message"></p>
       <button type="button" id="apply-input">Switch and restart</button><button type="button" id="cancel-input">Cancel</button>

@@ -1,5 +1,5 @@
 @font-face{font-family:Pixelify Sans;src:url(pixelify.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#000;color:#fff;font:16px/1.25 "Pixelify Sans",system-ui,sans-serif}.profile{position:relative;max-width:1000px;margin:0 auto;padding:35px 20px 44px}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#000;color:#fff;font:16px/1.25 "Pixelify Sans",system-ui,sans-serif}.profile{position:relative;max-width:1000px;margin:0 auto;padding:22px 20px 44px}
 h1{margin:0 0 27px;text-align:left;font-size:34px;font-weight:700}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid #fff;outline-offset:5px}
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 20px}.game{appearance:none;display:block;width:100%;margin:0;padding:0;background:none;border:0;text-align:center;cursor:pointer}
 .game-cover{display:block;width:100%;aspect-ratio:315/250;object-fit:cover;border-radius:22px;background:#191919}
@@ -53,18 +53,19 @@ h2{margin:11px 0 14px;text-align:center;font-size:clamp(23px,5.3vw,37px);line-he
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.game:hover .cover-shell{transform:translateY(-4px)}.game:active .cover-shell{transform:scale(.975)}}
 @keyframes card-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 
-body.arcade-expanded{overflow:hidden}
-:is(#player.is-expanded,#player:fullscreen){position:fixed;z-index:5;inset:0;display:flex;flex-direction:column;gap:7px;margin:0;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#06060a}
+body.arcade-expanded{overflow:hidden;overscroll-behavior:none}
+/* The stage owns the entire usable viewport. Exit floats above it rather than
+   consuming a toolbar row and making the rendered game smaller. */
+:is(#player.is-expanded,#player:fullscreen){position:fixed;z-index:5;inset:0;display:block;margin:0;padding:0;overflow:hidden;background:#06060a}
+:is(#player.is-expanded,#player:fullscreen) #stage{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;place-items:center}
+:is(#player.is-expanded,#player:fullscreen) #stage iframe{width:var(--fit-width,100%);height:var(--fit-height,100%);aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
+:is(#player.is-expanded,#player:fullscreen) .toolbar{position:absolute;z-index:1;top:max(5px,env(safe-area-inset-top));right:max(5px,env(safe-area-inset-right));pointer-events:none}
+:is(#player.is-expanded,#player:fullscreen) :is(#back,#standalone,#mobile-mode,#input-confirm,#touch-tip){display:none}
 :is(#player.is-expanded,#player:fullscreen) #game-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-:is(#player.is-expanded,#player:fullscreen) #stage{position:relative;display:block;flex:1;min-height:0;container-type:size}
-:is(#player.is-expanded,#player:fullscreen) #stage iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:4px;box-shadow:0 10px 34px #0008}
-html[data-fill="off"] :is(#player.is-expanded,#player:fullscreen) #stage iframe{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--fit-width,100%);height:var(--fit-height,100%);aspect-ratio:var(--game-aspect,1.7778)}
-@supports (width:1cqh){
-  html[data-fill="off"] :is(#player.is-expanded,#player:fullscreen) #stage iframe{width:min(100%,calc(100cqh * var(--game-aspect,1.7778)));height:auto}
-}
-:is(#player.is-expanded,#player:fullscreen) #touch-tip{display:none}
-
-
+:is(#player.is-expanded,#player:fullscreen) #fullscreen{display:grid;place-items:center;pointer-events:auto;width:44px;height:44px;padding:0;background:#191720aa;border-radius:10px}
+:is(#player.is-expanded,#player:fullscreen) #fullscreen:hover{background:#272430}
+.fullscreen-exit,:is(#player.is-expanded,#player:fullscreen) #fullscreen-label{display:none}
+:is(#player.is-expanded,#player:fullscreen) .fullscreen-exit{display:block}
 
 /* Paint the artwork as a background, never as an overlay or a filtered layer. */
 html:not([data-backdrop="off"]) body.has-game-cover,
@@ -75,7 +76,19 @@ html:not([data-backdrop="off"]) body.has-game-cover :is(#player.is-expanded,#pla
   background-size:cover;
 }
 #touch-tip{width:min(100%,670px);margin:12px auto 0;padding:7px 10px;border:1px solid #ffffff25;border-radius:8px;background:#1c1824d9;color:#eee5f3;text-align:center;font:14px/1.35 system-ui,sans-serif}
-.lobby-tools{position:relative;z-index:2;margin:-8px 0 17px;text-align:right}
+.arcade-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:25px}
+.arcade-top h1{margin:0;min-width:0;flex:1}
+body:has(#player:not([hidden])) .arcade-top{margin-bottom:15px}
+body:has(#player:not([hidden])) .arcade-top h1{margin:0}
+.lobby-tools{position:relative;z-index:2;text-align:right}
+.lobby-tools:has(#settings:not([hidden])){margin-bottom:15px}
+@media(max-width:480px){
+ .profile{padding-top:max(13px,env(safe-area-inset-top))}
+ .arcade-top{align-items:center;margin-bottom:20px}
+ .arcade-top h1{font-size:clamp(19px,5.85vw,27px)}
+ #open-settings{width:44px;padding:0!important}
+ .settings-label{display:none}
+}
 #open-settings{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #3c3540;border-radius:8px;background:#18151c;color:#eee6f1;cursor:pointer}
 #open-settings:hover,#open-settings[aria-expanded=true]{background:#27202c;border-color:#9b7bad}
 #settings{width:min(100%,470px);margin:10px 0 0 auto;padding:clamp(13px,3vw,22px);border:1px solid #373040;border-radius:12px;background:#19161e;color:#f8f1fa;text-align:left}
@@ -100,8 +113,10 @@ html[data-motion="off"] #secret-effect.cube-shower img{top:14vh}
 #input-confirm{margin:8px 0 0 auto;padding:9px;max-width:420px;border:1px solid #c09ae272;border-radius:8px;background:#251b30;color:#fff;text-align:right}
 #input-confirm p{margin:0 0 7px;font:13px/1.35 system-ui,sans-serif}
 #input-confirm button{margin:0 0 0 5px;padding:5px 8px;min-height:36px;border:1px solid #8c719b;border-radius:6px;background:#332540;color:#fff;cursor:pointer}
-:is(#player.is-expanded,#player:fullscreen) .toolbar{gap:4px}
-@media(max-width:540px){
-  :is(#player.is-expanded,#player:fullscreen) #mobile-mode{display:none}
-  :is(#player.is-expanded,#player:fullscreen) #input-confirm{display:none}
+
+@supports(padding:max(0px,env(safe-area-inset-left))){
+ .profile{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+ @media(max-width:660px){.profile{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
 }
+
+@supports(height:100dvh){#player.is-expanded{height:100dvh;bottom:auto}}
