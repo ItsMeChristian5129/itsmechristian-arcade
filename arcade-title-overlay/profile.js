@@ -81,7 +81,7 @@ function syncInput(){
 }
 function buildURL(game){
   const url=new URL(game.build,document.baseURI);
-  url.searchParams.set('v','20261205-1813');
+  url.searchParams.set('v','cover-tabs-1');
   const chosen=requestedInput.get(game.slug);
   if(chosen!==undefined)url.searchParams.set('arcade-input',chosen?'mobile':'desktop');
   return url.href;
@@ -147,7 +147,10 @@ function show(game){
   el('library').hidden=Boolean(active);el('open-settings').hidden=Boolean(active);el('player').hidden=!active;
   const hasCover=Boolean(active?.cover&&/^[a-z0-9-]+$/.test(active.slug));
   document.body.classList.toggle('has-game-cover',hasCover);
-  if(hasCover)document.body.style.setProperty('--game-wallpaper','url("backdrops/'+active.slug+'.webp")');
+  if(hasCover){
+    const backdrop=active.slug==='ultra-blobs-1v1'?'ultra-blobs-1v1-trim.svg':active.slug+'.webp';
+    document.body.style.setProperty('--game-wallpaper','url("backdrops/'+backdrop+'")');
+  }
   else document.body.style.removeProperty('--game-wallpaper');
   if(!active){standalone.removeAttribute('href');if(leaving){window.scrollTo(0,scrollYBefore);previousFocus?.focus({preventScroll:true});}return;}
   setStageAspect(classicStage.has(active.slug)?4:16,classicStage.has(active.slug)?3:9);
