@@ -1,12 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian5129</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>ItsMeChristian Arcade</title><link rel="icon" type="image/png" sizes="48x48" href="arcade-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="profile.css"><script defer src="games.js"></script><script defer src="profile.js"></script></head>
 <body>
 <div id="player-backdrop" hidden aria-hidden="true"><img id="player-cover" alt="" decoding="async"></div>
 <main class="profile">
-  <h1 id="profile-title">ItsMeChristian5129</h1>
-  <section id="library" aria-label="Games"><div id="grid" class="games"></div></section>
+  <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
+  <section id="library" aria-label="Games">
+    <div id="grid" class="games"></div>
+    <div class="arcade-footer">
+      <button type="button" id="pixel-invader" aria-label="Pixel invader" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="16" viewBox="0 0 11 8" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1H2zM1 3h2v1H1zm3 0h3v1H4zm4 0h2v1H8zM0 4h11v1H0zm0 1h1v2H0zm2 0h7v1H2zm8 0h1v2h-1zM3 7h2v1H3zm3 0h2v1H6z"/>
+        </svg>
+      </button>
+    </div>
+    <div id="arcade-secret" role="status" aria-live="polite"></div>
+  </section>
   <section id="player" hidden aria-labelledby="game-title">
-    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="fullscreen" hidden>Fullscreen</button></div></div>
+    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
     <h2 id="game-title" tabindex="-1"></h2>
     <div id="stage"></div>
   </section>
