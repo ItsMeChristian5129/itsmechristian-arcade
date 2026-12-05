@@ -1,0 +1,37 @@
+name: Publish the arcade
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Unpack verified arcade files
+        run: |
+          cat arcade-part-[0-9][0-9] > "$RUNNER_TEMP/arcade.zip"
+          echo "8d0b96a0a0d00748e166e6ee330ca012e65f406e72cd4d2a5460492e63c98865  $RUNNER_TEMP/arcade.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/arcade.zip" -d site
+          test -f site/index.html
+          test "$(find site/games -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 13
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
