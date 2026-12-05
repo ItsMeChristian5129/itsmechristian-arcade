@@ -1,10 +1,10 @@
 @font-face{font-family:Pixelify Sans;src:url(pixelify.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:16px/1.25 "Pixelify Sans",system-ui,sans-serif}.profile{position:relative;max-width:1000px;margin:0 auto;padding:35px 20px 44px}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:16px/1.25 "Pixelify Sans",system-ui,sans-serif}.profile{position:relative;isolation:isolate;max-width:1000px;margin:0 auto;padding:35px 20px 44px}
 h1{margin:0 0 27px;text-align:left;font-size:34px;font-weight:700}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid #fff;outline-offset:5px}
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 20px}.game{appearance:none;display:block;width:100%;margin:0;padding:0;background:none;border:0;text-align:center;cursor:pointer}
 .game-cover{display:block;width:100%;aspect-ratio:315/250;object-fit:cover;border-radius:22px;background:#191919}
 
-#player-backdrop{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#14141d}
+#player-backdrop{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:#14141d}
 #player-backdrop img{width:100%;height:100%;object-fit:cover;filter:blur(28px);transform:scale(1.12)}
 #player-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,13,.66),rgba(6,6,13,.39) 43%,rgba(6,6,13,.63))}
 .toolbar,.player-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -14,7 +14,7 @@ h1{margin:0 0 27px;text-align:left;font-size:34px;font-weight:700}button{font:in
 .toolbar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 h2{margin:11px 0 14px;text-align:center;font-size:clamp(23px,5.3vw,37px);line-height:1.1}
-#stage iframe{display:block;margin:0 auto;border:0;background:#000;width:min(100%,calc(74vh * 16 / 9));aspect-ratio:16/9;box-shadow:0 12px 45px #0008;border-radius:8px}
+#stage iframe{display:block;margin:0 auto;border:0;background:#000;width:min(100%,calc(74vh * var(--game-aspect,1.7778)));aspect-ratio:var(--game-aspect,1.7778);box-shadow:0 12px 45px #0008;border-radius:8px}
 #stage iframe:fullscreen{width:100%;height:100%;border-radius:0}[hidden]{display:none!important}body:has(#player:not([hidden])) .profile{padding-top:18px}body:has(#player:not([hidden])) h1{font-size:25px;margin-bottom:21px}
 @media(max-width:660px){.profile{padding:25px 12px 30px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px}h1{margin-bottom:23px;font-size:30px}.game-cover{border-radius:17px}}
 @font-face{font-family:Scratch Pixel;src:url(titles/grand9k-pixel.ttf) format("truetype");font-display:swap}
@@ -61,5 +61,36 @@ h2{margin:11px 0 14px;text-align:center;font-size:clamp(23px,5.3vw,37px);line-he
 body.arcade-expanded{overflow:hidden}
 :is(#player.is-expanded,#player:fullscreen){position:fixed;z-index:5;inset:0;display:flex;flex-direction:column;gap:7px;margin:0;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#06060a}
 :is(#player.is-expanded,#player:fullscreen) #game-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-:is(#player.is-expanded,#player:fullscreen) #stage{display:flex;flex:1;min-height:0}
-:is(#player.is-expanded,#player:fullscreen) #stage iframe{width:100%;height:100%;aspect-ratio:auto;border-radius:0;margin:0;box-shadow:none}
+:is(#player.is-expanded,#player:fullscreen) #stage{display:grid;place-items:center;flex:1;min-height:0;container-type:size}
+ :is(#player.is-expanded,#player:fullscreen) #player-backdrop{position:absolute}
+:is(#player.is-expanded,#player:fullscreen) #stage iframe{width:var(--fit-width,100%);height:var(--fit-height,100%);margin:0;border-radius:5px;box-shadow:0 10px 34px #0008}
+@supports (width:1cqh){
+  :is(#player.is-expanded,#player:fullscreen) #stage iframe{width:min(100%,calc(100cqh * var(--game-aspect,1.7778)));height:auto}
+}
+:is(#player.is-expanded,#player:fullscreen) #touch-tip{display:none}
+
+.arcade-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:27px}
+.arcade-heading h1{margin:0;min-width:0}
+#open-settings{display:grid;place-items:center;flex:0 0 44px;height:44px;padding:0;border:1px solid #ffffff30;border-radius:9px;background:#1b191f;color:#f9ecff;cursor:pointer}
+#open-settings:hover{background:#342c3c;border-color:#dcc3ec88}
+body:has(#player:not([hidden])) .arcade-heading{margin-bottom:15px;align-items:center}
+body:has(#player:not([hidden])) .arcade-heading h1{margin:0}
+#touch-tip{width:min(100%,670px);margin:12px auto 0;padding:7px 10px;border:1px solid #ffffff25;border-radius:8px;background:#1c1824d9;color:#eee5f3;text-align:center;font:14px/1.35 system-ui,sans-serif}
+#settings{width:min(430px,calc(100% - 24px));max-height:calc(100% - 24px);padding:clamp(15px,4.2vw,24px);border:1px solid #d4b4ed75;border-radius:15px;background:#1c1724;color:#fff;box-shadow:0 18px 65px #000c}
+#settings::backdrop{background:#09070cbb}
+.settings-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.settings-head h2{margin:0;text-align:left;font-size:clamp(21px,6vw,29px)}
+.settings-head form{margin:0}
+.settings-action{padding:8px 10px;min-height:42px;border:1px solid #d4b4ed62;border-radius:7px;background:#2e273a;color:#fff;cursor:pointer}
+.settings-action:hover{background:#4b3a58}
+.settings-device{margin:12px 0;color:#e2cbe9;font:13px/1.45 system-ui,sans-serif}
+.settings-list{margin:0 0 16px}
+.settings-list label{display:flex;justify-content:space-between;align-items:center;gap:13px;padding:10px 0;border-top:1px solid #ffffff20;cursor:pointer}
+.settings-list small{display:block;margin-top:3px;color:#d4c8da;font:12px/1.35 system-ui,sans-serif}
+.settings-list input{width:21px;height:21px;flex:0 0 21px;accent-color:#c69dea;cursor:pointer}
+html[data-glow="off"] .cover-glow,html[data-backdrop="off"] #player-backdrop{display:none}
+html[data-motion="off"] :is(.game,.cover-shell,.game-cover,.cover-glow,.game-logo,#game-title,#player-backdrop,#secret-effect *){animation:none!important;transition:none!important}
+html[data-motion="off"] #secret-effect.cube-shower img{top:14vh}
+@media(max-width:660px){.arcade-heading{margin-bottom:23px;align-items:center}.arcade-heading h1{font-size:clamp(19px,6.05vw,30px)}}
+
+@media(pointer:coarse){.toolbar button,.toolbar a{min-height:44px;display:inline-flex;align-items:center}}
