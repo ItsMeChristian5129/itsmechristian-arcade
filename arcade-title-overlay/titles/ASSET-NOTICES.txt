@@ -1,0 +1,5 @@
+The title graphics are derived from the original game artwork in ItsMeChristian’s browser releases. The Blobs 1v1 art preserves the blue and red lettering from the original game. The other displayed title graphics reuse or isolate the game’s own title artwork.
+
+Grand9K Pixel is © 2009–2013 Grand Chaos Productions. Sourced unmodified from the Scratch Foundation’s scratch-render-fonts project, licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+Arcade Curly is a renamed and subsetted version of Griffy. Griffy is © 2012 Font Diner, Inc DBA Neapolitan, licensed under the SIL Open Font License 1.1. See Griffy-OFL.txt. Source: https://github.com/scratchfoundation/scratch-render-fonts
+The Minesweeper title uses the font included in the original game export. Anton is served from the corresponding original game assets.
