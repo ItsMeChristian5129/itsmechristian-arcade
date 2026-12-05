@@ -2,8 +2,8 @@
 const el=id=>document.getElementById(id);
 const grid=el('grid'),stage=el('stage'),standalone=el('standalone'),catalog=window.ARCADE_GAMES||[];
 const player=el('player'),fullscreen=el('fullscreen'),mobileMode=el('mobile-mode'),inputConfirm=el('input-confirm');
-// These seven original exports use a 480×360 stage. The other six use 640×360.
-const classicStage=new Set(['bear-hunter','bear-hunter-rehunted','haddie-forever','i-wanna-be-the-balls','run-from-the-guy-2','ultra-blobs-1v1','weapon-ball-battles-the-remake']);
+// These six exports use a 480×360 stage. The other stages use 640×360.
+const classicStage=new Set(['bear-hunter','bear-hunter-rehunted','haddie-forever','i-wanna-be-the-balls','ultra-blobs-1v1','weapon-ball-battles-the-remake']);
 const titleStyles={
   'super-falling-cubes-2-demo':{art:true,tag:'Demo'},
   'ultra-blobs-1v1':{art:true},
@@ -40,6 +40,32 @@ function titleFor(game){
   return box;
 }
 let active=null,previousFocus=null,scrollYBefore=0;
+let audioHandoff=false, audioReturnTimer=0;
+function updateGameAudio(){
+  try{
+    stage.querySelector('iframe')?.contentWindow?.arcadeGameAudio?.setHostState({
+      handoff:audioHandoff,hidden:document.hidden
+    });
+  }catch{}
+}
+function restoreGameAudio(){
+  if(document.hidden)return;
+  clearTimeout(audioReturnTimer);audioHandoff=false;updateGameAudio();
+}
+standalone.addEventListener('click',()=>{
+  audioHandoff=true;updateGameAudio();
+  clearTimeout(audioReturnTimer);
+  // If the browser opened a background tab or blocked it, restore the active game.
+  audioReturnTimer=setTimeout(()=>{if(document.hasFocus())restoreGameAudio();},1300);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)updateGameAudio();else restoreGameAudio();
+});
+window.addEventListener('focus',restoreGameAudio);
+window.addEventListener('pageshow',restoreGameAudio);
+document.addEventListener('pointerdown',event=>{
+  if(audioHandoff&&!standalone.contains(event.target))restoreGameAudio();
+},{capture:true,passive:true});
 const requestedInput=new Map();
 const frameResize='ResizeObserver' in window?new ResizeObserver(entries=>{
   for(const {target:frame} of entries)try{frame.contentWindow?.scaffolding?.relayout?.();}catch{}
@@ -55,6 +81,7 @@ function syncInput(){
 }
 function buildURL(game){
   const url=new URL(game.build,document.baseURI);
+  url.searchParams.set('v','20261205-1813');
   const chosen=requestedInput.get(game.slug);
   if(chosen!==undefined)url.searchParams.set('arcade-input',chosen?'mobile':'desktop');
   return url.href;
@@ -73,7 +100,7 @@ function mountGame(){
   frame.allow=viewportOnly?"autoplay; fullscreen 'none'; gamepad":"autoplay; fullscreen; gamepad";
   frame.allowFullscreen=!viewportOnly;
   standalone.href=frame.src;
-  frame.addEventListener('load',()=>observeGameStage(frame));
+  frame.addEventListener('load',()=>{observeGameStage(frame);updateGameAudio();});
   frameResize?.disconnect();
   stage.replaceChildren(frame);
   frameResize?.observe(frame);
@@ -111,6 +138,7 @@ for(const [index,game] of catalog.entries()){
 function show(game){
   if(active?.slug===game?.slug)return;
   const leaving=Boolean(active);active=game||null;
+  audioHandoff=false;clearTimeout(audioReturnTimer);
   player.dataset.game=active?.slug||'';
   closeInput();
   if(leaving){setExpanded(false);if(document.fullscreenElement===player)document.exitFullscreen().catch(()=>{});}
@@ -149,7 +177,7 @@ function setStageAspect(width,height){
 function observeGameStage(frame){
   try{
     const game=frame.contentWindow?.scaffolding;
-    if(!game||!frame.isConnected)return;
+    if(!game||!frame.isConnected||game.resizeMode==='dynamic-resize')return;
     const followStage=(w,h)=>{
       if(frame.isConnected&&frame.contentWindow?.scaffolding===game)setStageAspect(w,h);
     };

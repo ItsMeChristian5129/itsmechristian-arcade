@@ -76,20 +76,19 @@ html:not([data-backdrop="off"]) body.has-game-cover :is(#player.is-expanded,#pla
   background-size:cover;
 }
 #touch-tip{width:min(100%,670px);margin:12px auto 0;padding:7px 10px;border:1px solid #ffffff25;border-radius:8px;background:#1c1824d9;color:#eee5f3;text-align:center;font:14px/1.35 system-ui,sans-serif}
-.arcade-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:25px}
-.arcade-top h1{margin:0;min-width:0;flex:1}
-body:has(#player:not([hidden])) .arcade-top{margin-bottom:15px}
+.arcade-top{position:relative;z-index:3;display:block;min-height:44px;padding-right:133px;margin-bottom:25px}
+.arcade-top h1{margin:0;min-width:0}
+body:has(#player:not([hidden])) .arcade-top{margin-bottom:15px;padding-right:0;min-height:0}
 body:has(#player:not([hidden])) .arcade-top h1{margin:0}
 .lobby-tools{position:relative;z-index:2;text-align:right}
 .lobby-tools:has(#settings:not([hidden])){margin-bottom:15px}
 @media(max-width:480px){
  .profile{padding-top:max(13px,env(safe-area-inset-top))}
- .arcade-top{align-items:center;margin-bottom:20px}
+ .arcade-top{padding-right:88px;margin-bottom:20px}
  .arcade-top h1{font-size:clamp(19px,5.85vw,27px)}
- #open-settings{width:44px;padding:0!important}
- .settings-label{display:none}
+ #open-settings{padding-inline:8px!important;gap:5px!important;font-size:12px}
 }
-#open-settings{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #3c3540;border-radius:8px;background:#18151c;color:#eee6f1;cursor:pointer}
+#open-settings{position:absolute;inset:0 0 auto auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #3c3540;border-radius:8px;background:#18151c;color:#eee6f1;cursor:pointer}
 #open-settings:hover,#open-settings[aria-expanded=true]{background:#27202c;border-color:#9b7bad}
 #settings{width:min(100%,470px);margin:10px 0 0 auto;padding:clamp(13px,3vw,22px);border:1px solid #373040;border-radius:12px;background:#19161e;color:#f8f1fa;text-align:left}
 .settings-head,.settings-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
