@@ -40,7 +40,7 @@ function titleFor(game){
 let active=null,previousFocus=null,scrollYBefore=0;
 for(const [index,game] of catalog.entries()){
   const button=document.createElement('button');button.type='button';button.className='game';
-  button.setAttribute('aria-label',game.title);
+  button.setAttribute('aria-label',game.title);button.dataset.game=game.slug;
   const cover=document.createElement('img');cover.className='game-cover';cover.src=game.cover;cover.alt='';cover.loading='lazy';cover.decoding='async';
   const shell=document.createElement('span');shell.className='cover-shell';
   const glow=cover.cloneNode();glow.className='cover-glow';glow.setAttribute('aria-hidden','true');
@@ -53,6 +53,7 @@ for(const [index,game] of catalog.entries()){
 function show(game){
   if(active?.slug===game?.slug)return;
   const leaving=Boolean(active);active=game||null;
+  player.dataset.game=active?.slug||'';
   if(leaving){setExpanded(false);if(document.fullscreenElement===player)document.exitFullscreen().catch(()=>{});}
   stage.replaceChildren();
   el('library').hidden=Boolean(active);el('player').hidden=!active;

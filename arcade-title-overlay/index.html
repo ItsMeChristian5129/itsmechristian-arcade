@@ -6,24 +6,6 @@
   <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
   <section id="library" aria-label="Games">
     <div id="grid" class="games"></div>
-    <div class="arcade-footer">
-      <button type="button" id="secret-hatch" aria-label="Tiny arcade cabinet" aria-expanded="false" aria-controls="secret-room">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
-          <path d="M5 2h10v3l2 4v9H3V9l2-4zM6 5h8v5H6zm0 9h3m-1.5-1.5v3M13 14h1" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        </svg>
-      </button>
-    </div>
-    <section id="secret-room" hidden aria-labelledby="secret-title">
-      <div class="secret-room-head">
-        <div><p class="secret-kicker">SERVICE HATCH OPEN</p><h2 id="secret-title" tabindex="-1">The Bonus Room</h2></div>
-        <button type="button" id="secret-close">Close</button>
-      </div>
-      <p id="secret-count"></p>
-      <div id="secret-menu" role="group" aria-label="Bonus Room keepsakes"></div>
-      <div id="secret-scene" hidden></div>
-    </section>
-    <div id="cube-rain" aria-hidden="true"></div>
-    <div id="arcade-secret" role="status" aria-live="polite"></div>
   </section>
   <section id="player" hidden aria-labelledby="game-title">
     <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
@@ -31,4 +13,6 @@
     <div id="stage"></div>
   </section>
 </main>
+<div id="secret-effect" aria-hidden="true"></div>
+<div id="secret-announcement" role="status"></div>
 </body></html>
