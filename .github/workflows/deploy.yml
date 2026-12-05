@@ -3,7 +3,7 @@ name: Publish the arcade
 on:
   push:
     branches: [main]
-    paths: [".github/workflows/deploy.yml", "arcade-title-overlay/**"]
+    paths: [".github/workflows/deploy.yml", "arcade-title-overlay/**", "scripts/add-device-bootstrap.py"]
   workflow_dispatch:
 
 permissions:
@@ -44,6 +44,7 @@ jobs:
           weapon-ball-battles-the-remake 17947249 3fdf812eb0b8b2568d2f733e61e724b8
           FONTS
           cp -a arcade-title-overlay/. site/
+          python scripts/add-device-bootstrap.py site/games
           test -s site/titles/ultra-blobs-1v1.webp
           # Include a release marker so the public site can be verified after caching.
           printf '%s\n' "$GITHUB_SHA" > site/build-revision.txt

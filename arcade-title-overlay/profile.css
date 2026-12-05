@@ -56,10 +56,11 @@ h2{margin:11px 0 14px;text-align:center;font-size:clamp(23px,5.3vw,37px);line-he
 body.arcade-expanded{overflow:hidden}
 :is(#player.is-expanded,#player:fullscreen){position:fixed;z-index:5;inset:0;display:flex;flex-direction:column;gap:7px;margin:0;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#06060a}
 :is(#player.is-expanded,#player:fullscreen) #game-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-:is(#player.is-expanded,#player:fullscreen) #stage{display:grid;place-items:center;flex:1;min-height:0;container-type:size}
-:is(#player.is-expanded,#player:fullscreen) #stage iframe{width:var(--fit-width,100%);height:var(--fit-height,100%);margin:0;border-radius:5px;box-shadow:0 10px 34px #0008}
+:is(#player.is-expanded,#player:fullscreen) #stage{position:relative;display:block;flex:1;min-height:0;container-type:size}
+:is(#player.is-expanded,#player:fullscreen) #stage iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:4px;box-shadow:0 10px 34px #0008}
+html[data-fill="off"] :is(#player.is-expanded,#player:fullscreen) #stage iframe{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--fit-width,100%);height:var(--fit-height,100%);aspect-ratio:var(--game-aspect,1.7778)}
 @supports (width:1cqh){
-  :is(#player.is-expanded,#player:fullscreen) #stage iframe{width:min(100%,calc(100cqh * var(--game-aspect,1.7778)));height:auto}
+  html[data-fill="off"] :is(#player.is-expanded,#player:fullscreen) #stage iframe{width:min(100%,calc(100cqh * var(--game-aspect,1.7778)));height:auto}
 }
 :is(#player.is-expanded,#player:fullscreen) #touch-tip{display:none}
 
@@ -74,10 +75,10 @@ html:not([data-backdrop="off"]) body.has-game-cover :is(#player.is-expanded,#pla
   background-size:cover;
 }
 #touch-tip{width:min(100%,670px);margin:12px auto 0;padding:7px 10px;border:1px solid #ffffff25;border-radius:8px;background:#1c1824d9;color:#eee5f3;text-align:center;font:14px/1.35 system-ui,sans-serif}
-.lobby-footer{border-top:1px solid #242127;margin:26px auto 0;padding-top:13px;text-align:center}
+.lobby-tools{position:relative;z-index:2;margin:-8px 0 17px;text-align:right}
 #open-settings{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #3c3540;border-radius:8px;background:#18151c;color:#eee6f1;cursor:pointer}
 #open-settings:hover,#open-settings[aria-expanded=true]{background:#27202c;border-color:#9b7bad}
-#settings{width:min(100%,530px);margin:12px auto 0;padding:clamp(13px,3vw,22px);border:1px solid #373040;border-radius:12px;background:#19161e;color:#f8f1fa;text-align:left}
+#settings{width:min(100%,470px);margin:10px 0 0 auto;padding:clamp(13px,3vw,22px);border:1px solid #373040;border-radius:12px;background:#19161e;color:#f8f1fa;text-align:left}
 .settings-head,.settings-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .settings-head h2{margin:0;text-align:left;font-size:clamp(19px,5.2vw,25px)}
 .settings-action{min-height:40px;padding:6px 9px;border:1px solid #5a4c62;border-radius:7px;background:#27212e;color:#f7edf9;cursor:pointer}
@@ -94,3 +95,13 @@ html[data-glow="off"] .cover-glow{display:none}
 html[data-motion="off"] :is(.game,.cover-shell,.game-cover,.cover-glow,.game-logo,#game-title,#secret-effect *){animation:none!important;transition:none!important}
 html[data-motion="off"] #secret-effect.cube-shower img{top:14vh}
 @media(pointer:coarse){.toolbar button,.toolbar a{min-height:44px;display:inline-flex;align-items:center}}
+
+#mobile-mode[aria-pressed=true]{border-color:#ab86bbba;background:#3a2941}
+#input-confirm{margin:8px 0 0 auto;padding:9px;max-width:420px;border:1px solid #c09ae272;border-radius:8px;background:#251b30;color:#fff;text-align:right}
+#input-confirm p{margin:0 0 7px;font:13px/1.35 system-ui,sans-serif}
+#input-confirm button{margin:0 0 0 5px;padding:5px 8px;min-height:36px;border:1px solid #8c719b;border-radius:6px;background:#332540;color:#fff;cursor:pointer}
+:is(#player.is-expanded,#player:fullscreen) .toolbar{gap:4px}
+@media(max-width:540px){
+  :is(#player.is-expanded,#player:fullscreen) #mobile-mode{display:none}
+  :is(#player.is-expanded,#player:fullscreen) #input-confirm{display:none}
+}

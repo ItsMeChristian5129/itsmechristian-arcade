@@ -2,7 +2,7 @@
   'use strict';
   const get=id=>document.getElementById(id);
   const root=document.documentElement, panel=get('settings'), toggle=get('open-settings'), player=get('player'), tip=get('touch-tip');
-  const defaults={glow:true,backdrop:true,motion:true,tips:true};
+  const defaults={glow:true,backdrop:true,motion:true,tips:true,fill:true};
   const key='imc-arcade-settings-v1';
   let saved={...defaults};
   try{
@@ -22,7 +22,8 @@
     const game=player.dataset.game;
     tip.hidden=!touch||!saved.tips||!game||player.hidden;
     if(tip.hidden)return;
-    const playTip=touchInputs.has(game)?'This game includes touch inputs. Look for on-screen controls.':'Touch support varies by game. If taps don’t control it, try a keyboard.';
+    const mobile=player.dataset.mobileMode==='true';
+    const playTip=!mobile?'Mobile mode is off. Turn it on to use this game’s touch features.':touchInputs.has(game)?'Mobile mode is on. Look for the game’s own on-screen controls.':'Mobile mode is on. This game may still need a keyboard.';
     const text=portrait.matches?playTip+' Rotate to landscape for a larger view.':playTip;
     if(tip.textContent!==text)tip.textContent=text;
   }
@@ -32,6 +33,7 @@
     }
     if(persist)try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
     updateMobile();
+    window.dispatchEvent(new Event('arcade-settings-change'));
   }
   panel.addEventListener('change',event=>{
     const input=event.target;
@@ -55,7 +57,7 @@
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='touch'&&!sawTouch){sawTouch=true;updateMobile();}
   },{passive:true});
-  new MutationObserver(updateMobile).observe(player,{attributeFilter:['hidden','data-game']});
+  new MutationObserver(updateMobile).observe(player,{attributeFilter:['hidden','data-game','data-mobile-mode']});
   apply();
 
   // Older engines that lack container-height units still fit the original stage.

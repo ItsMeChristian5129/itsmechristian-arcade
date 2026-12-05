@@ -4,8 +4,7 @@
 <main class="profile">
   <h1 id="profile-title"><button type="button" id="arcade-name" title="Made by ItsMeChristian">ItsMeChristian Arcade</button></h1>
   <section id="library" aria-label="Games">
-    <div id="grid" class="games"></div>
-    <footer class="lobby-footer">
+    <div class="lobby-tools">
       <button type="button" id="open-settings" aria-expanded="false" aria-controls="settings">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3"/></svg>
         Settings
@@ -15,15 +14,21 @@
         <div class="settings-list">
           <label><span>Cover glow</span><input role="switch" type="checkbox" name="glow" checked></label>
           <label><span>Game background blur</span><input role="switch" type="checkbox" name="backdrop" checked></label>
+          <label><span>Fill display in fullscreen</span><input role="switch" type="checkbox" name="fill" checked></label>
           <label><span>Arcade animations</span><input role="switch" type="checkbox" name="motion" checked></label>
           <label><span>Touchscreen tips</span><input role="switch" type="checkbox" name="tips" checked></label>
         </div>
         <div class="settings-foot"><p id="device-check"></p><button type="button" id="reset-settings" class="settings-action">Reset defaults</button></div>
       </section>
-    </footer>
+    </div>
+    <div id="grid" class="games"></div>
   </section>
   <section id="player" hidden aria-labelledby="game-title">
-    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
+    <div class="toolbar"><button type="button" id="back">← All games</button><div class="player-actions"><a id="standalone" target="_blank" rel="noopener">Open site in new tab</a><button type="button" id="mobile-mode" aria-pressed="false" aria-controls="input-confirm">Mobile mode</button><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button></div></div>
+    <div id="input-confirm" hidden role="group" aria-label="Confirm input mode">
+      <p id="input-message"></p>
+      <button type="button" id="apply-input">Switch and restart</button><button type="button" id="cancel-input">Cancel</button>
+    </div>
     <h2 id="game-title" tabindex="-1"></h2>
     <div id="stage"></div>
     <p id="touch-tip" hidden role="status"></p>
