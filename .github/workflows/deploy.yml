@@ -1,8 +1,8 @@
 name: Publish the arcade
 
 on:
-  push:
-    branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Unpack verified arcade files
         run: |
-          cat arcade-part-[0-9][0-9] > "$RUNNER_TEMP/arcade.zip"
+          curl --fail --show-error --silent --location --retry 2 https://github.com/cwiston/itsmechristian-arcade/releases/download/arcade-v1/ItsMeChristian-Arcade.zip --output "$RUNNER_TEMP/arcade.zip"
           echo "8d0b96a0a0d00748e166e6ee330ca012e65f406e72cd4d2a5460492e63c98865  $RUNNER_TEMP/arcade.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/arcade.zip" -d site
           test -f site/index.html
